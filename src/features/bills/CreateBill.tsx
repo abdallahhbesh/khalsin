@@ -256,9 +256,9 @@ export const CreateBill = ({ onDone }: CreateBillProps) => {
             </div>
 
             {/* FIXED FOOTER AREA */}
-            <div className="shrink-0 pt-4 mt-auto border-t space-y-3 z-10 bg-inherit transition-colors duration-300">
+            <div className="shrink-0 pt-4 mt-auto border-t space-y-3 z-10 bg-inherit transition-colors duration-300 flex flex-col items-center">
                 {billItems.length > 0 && (
-                    <div className={cn("p-4 rounded-[20px] border-2 shadow-xl relative overflow-hidden", isDarkMode ? 'bg-slate-900 border-violet-600/40' : 'bg-white border-violet-400/50')}>
+                    <div className={cn("w-full md:w-96 p-4 rounded-[20px] border-2 shadow-xl relative overflow-hidden", isDarkMode ? 'bg-slate-900 border-violet-600/40' : 'bg-white border-violet-400/50')}>
                         <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 to-purple-500/5 pointer-events-none"></div>
                         <div className="relative flex justify-between items-center">
                             <div className="flex-1">
@@ -288,7 +288,7 @@ export const CreateBill = ({ onDone }: CreateBillProps) => {
                     disabled={billItems.length === 0}
                     size="lg"
                     className={cn(
-                        "w-full rounded-[20px] font-black text-lg py-5 transition-all duration-300 transform active:scale-[0.98]",
+                        "w-full md:w-96 rounded-[20px] font-black text-lg py-5 transition-all duration-300 transform active:scale-[0.98]",
                         billItems.length > 0
                             ? "bg-gradient-to-r from-violet-600 to-violet-500 hover:from-violet-700 hover:to-violet-600 shadow-xl shadow-violet-600/30 text-white"
                             : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 shadow-none"

@@ -26,19 +26,25 @@ const AppContent = () => {
         }
     }, [appState]);
 
-    // Floating Action Button Logic
-    const renderFloatingAction = () => {
-        // Hide FAB during onboarding
+    // Fixed Footer Action Logic
+    const renderFooterAction = () => {
+        // Hide during onboarding
         if (appState !== 'app') return null;
 
         if (currentView === 'dashboard') {
             return (
                 <Button
                     onClick={() => setCurrentView('create-bill')}
-                    className={cn("rounded-full shadow-2xl h-auto px-5 py-4 border-[3px] gap-3 transition-transform hover:scale-105 active:scale-95", isDarkMode ? 'bg-slate-800 text-white border-slate-700 hover:bg-slate-700' : 'bg-slate-900 text-white border-slate-50 hover:bg-black')}
+                    size='lg'
+                    className={cn("w-full md:w-96 rounded-[20px] font-black text-lg py-5 shadow-xl transition-all duration-300 transform active:scale-[0.98]", isDarkMode ? 'bg-violet-600 hover:bg-violet-700 text-white' : 'bg-slate-900 hover:bg-black text-white')}
                 >
-                    <div className="bg-violet-500 p-2 rounded-full"><Plus size={24} /></div>
-                    <div className="flex flex-col items-start"><span className="font-bold text-lg leading-none">{txt.addBill}</span><span className="text-[10px] opacity-70 font-medium">{txt.newBill}</span></div>
+                    <div className="flex items-center gap-3">
+                        <Plus size={24} className="bg-white/20 p-0.5 rounded-full" />
+                        <div className="flex flex-col items-start leading-none">
+                            <span className="text-sm opacity-80 font-normal">{txt.newBill}</span>
+                            <span>{txt.addBill}</span>
+                        </div>
+                    </div>
                 </Button>
             );
         }
@@ -46,10 +52,11 @@ const AppContent = () => {
             return (
                 <Button
                     onClick={() => setCurrentView(currentView === 'bills' ? 'create-bill' : 'create-place')}
-                    className="w-40 md:w-40 lg:w-40 h-auto p-4 rounded-2xl shadow-xl bg-violet-600 hover:bg-violet-700 text-white gap-2 flex items-center justify-center self-start absolute bottom-6 left-6"
+                    size='lg'
+                    className="w-full md:w-96 rounded-[20px] font-black text-lg py-5 shadow-xl bg-violet-600 hover:bg-violet-700 text-white gap-2"
                 >
                     <Plus size={24} />
-                    <span className="font-bold">{txt.new}</span>
+                    <span>{txt.new}</span>
                 </Button>
             );
         }
@@ -75,7 +82,7 @@ const AppContent = () => {
     };
 
     return (
-        <MainLayout floatingAction={renderFloatingAction()}>
+        <MainLayout footerAction={renderFooterAction()}>
             {/* Back Button for non-dashboard views (hide during onboarding) */}
             {appState === 'app' && currentView !== 'dashboard' && (
                 <div className="mb-4">

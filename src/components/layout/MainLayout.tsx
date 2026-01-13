@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { Moon, Sun, ArrowRight, User, LogOut } from 'lucide-react';
 import { Logo } from '@/components/ui/logo';
 
-export const MainLayout = ({ children, floatingAction }: { children: ReactNode, floatingAction?: ReactNode }) => {
+export const MainLayout = ({ children, footerAction }: { children: ReactNode, footerAction?: ReactNode }) => {
     const { isDarkMode, toggleTheme, lang, toggleLang, ownerName, appState, setAppState, logout } = useApp();
 
     const themeClasses = isDarkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-900 text-slate-800';
@@ -39,12 +39,10 @@ export const MainLayout = ({ children, floatingAction }: { children: ReactNode, 
                     {children}
                 </main>
 
-                {/* FLOATING ACTION LAYER */}
-                {floatingAction && (
-                    <div className="absolute bottom-24 left-0 w-full pointer-events-none z-50 p-6 flex justify-center items-end">
-                        <div className="pointer-events-auto">
-                            {floatingAction}
-                        </div>
+                {/* FIXED FOOTER ACTION LAYER */}
+                {footerAction && (
+                    <div className={cn("shrink-0 p-4 border-t z-50 transition-colors duration-300 flex justify-center", isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100')}>
+                        {footerAction}
                     </div>
                 )}
             </div>
