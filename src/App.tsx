@@ -35,7 +35,7 @@ const AppContent = () => {
             return (
                 <Button
                     onClick={() => setCurrentView('create-bill')}
-                    className={cn("rounded-full mx-auto space-x-5 shadow-2xl z-40 h-auto px-4 py-3 sm:py-4 border-[3px] gap-3", isDarkMode ? 'bg-slate-800 text-white border-slate-700 hover:bg-slate-700' : 'bg-slate-900 text-white border-slate-50 hover:bg-black')}
+                    className={cn("rounded-full shadow-2xl h-auto px-5 py-4 border-[3px] gap-3 transition-transform hover:scale-105 active:scale-95", isDarkMode ? 'bg-slate-800 text-white border-slate-700 hover:bg-slate-700' : 'bg-slate-900 text-white border-slate-50 hover:bg-black')}
                 >
                     <div className="bg-violet-500 p-2 rounded-full"><Plus size={24} /></div>
                     <div className="flex flex-col items-start"><span className="font-bold text-lg leading-none">{txt.addBill}</span><span className="text-[10px] opacity-70 font-medium">{txt.newBill}</span></div>
@@ -46,7 +46,7 @@ const AppContent = () => {
             return (
                 <Button
                     onClick={() => setCurrentView(currentView === 'bills' ? 'create-bill' : 'create-place')}
-                    className="absolute bottom-6 left-6 w-40 md:w-40 lg:w-40 h-auto p-4 rounded-2xl shadow-xl z-40 bg-violet-600 hover:bg-violet-700 text-white gap-2"
+                    className="w-40 md:w-40 lg:w-40 h-auto p-4 rounded-2xl shadow-xl bg-violet-600 hover:bg-violet-700 text-white gap-2 flex items-center justify-center self-start absolute bottom-6 left-6"
                 >
                     <Plus size={24} />
                     <span className="font-bold">{txt.new}</span>
@@ -75,7 +75,7 @@ const AppContent = () => {
     };
 
     return (
-        <MainLayout>
+        <MainLayout floatingAction={renderFloatingAction()}>
             {/* Back Button for non-dashboard views (hide during onboarding) */}
             {appState === 'app' && currentView !== 'dashboard' && (
                 <div className="mb-4">
@@ -87,7 +87,6 @@ const AppContent = () => {
             )}
 
             {renderContent()}
-            {renderFloatingAction()}
         </MainLayout>
     );
 };

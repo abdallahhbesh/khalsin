@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { Moon, Sun, ArrowRight, User, LogOut } from 'lucide-react';
 import { Logo } from '@/components/ui/logo';
 
-export const MainLayout = ({ children }: { children: ReactNode }) => {
+export const MainLayout = ({ children, floatingAction }: { children: ReactNode, floatingAction?: ReactNode }) => {
     const { isDarkMode, toggleTheme, lang, toggleLang, ownerName, appState, setAppState, logout } = useApp();
 
     const themeClasses = isDarkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-900 text-slate-800';
@@ -12,7 +12,7 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
 
     return (
         <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className={cn("min-h-screen font-sans flex justify-center overflow-hidden transition-colors duration-300", isDarkMode ? 'bg-slate-950' : 'bg-slate-900')}>
-            <div className={cn("w-full min-h-screen sm:rounded-[32px] sm:border-8 flex flex-col relative overflow-hidden shadow-2xl transition-colors duration-300", frameClasses)}>
+            <div className={cn("w-full h-[100dvh] sm:h-screen sm:rounded-[32px] sm:border-8 flex flex-col relative overflow-hidden shadow-2xl transition-colors duration-300", frameClasses)}>
 
                 {/* HEADER */}
                 <header className={cn("px-5 py-4 border-b flex items-center justify-between z-10 shrink-0 shadow-sm sticky top-0 transition-colors duration-300", isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100')}>
@@ -35,9 +35,18 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
                 </header>
 
                 {/* CONTENT */}
-                <main className={cn("flex-1 h-[calc(100vh-69px)] flex flex-col overflow-hidden p-2 sm:p-5 transition-colors duration-300")} style={{ backgroundImage: `radial-gradient(${isDarkMode ? '#334155' : '#cbd5e1'} 1px, transparent 1px)`, backgroundSize: '20px 20px', backgroundColor: isDarkMode ? '#0f172a' : '#f8fafc' }}>
+                <main className={cn("flex-1 flex flex-col overflow-hidden p-2 sm:p-5 transition-colors duration-300")} style={{ backgroundImage: `radial-gradient(${isDarkMode ? '#334155' : '#cbd5e1'} 1px, transparent 1px)`, backgroundSize: '20px 20px', backgroundColor: isDarkMode ? '#0f172a' : '#f8fafc' }}>
                     {children}
                 </main>
+
+                {/* FLOATING ACTION LAYER */}
+                {floatingAction && (
+                    <div className="absolute bottom-24 left-0 w-full pointer-events-none z-50 p-6 flex justify-center items-end">
+                        <div className="pointer-events-auto">
+                            {floatingAction}
+                        </div>
+                    </div>
+                )}
             </div>
         </div>
     );
